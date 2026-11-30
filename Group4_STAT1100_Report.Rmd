@@ -1,0 +1,150 @@
+---
+title: "Heart Disease Prediction Using Decision Trees"
+subtitle: "STAT 1100 - Group 4"
+author:
+- "Aryaii, Parmis"
+- "Francis, Alexsa" 
+- "Kijima, Kaera"
+- "Milenkovic, Stefana"
+date: "2026-11-30"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Part 1: Data Cleaning and Summary
+
+## Data Preparation
+
+The original heart disease dataset contained 1,025 observations and 14 variables. Before conducting the analysis, the dataset was examined for duplicate observations and missing values to ensure that the data used for model development were appropriate.
+
+```{r data-cleaning}
+heart_original <- read.csv("data/heart_original.csv")
+
+original_rows <- nrow(heart_original)
+
+heart_data <- unique(heart_original)
+
+cleaned_rows <- nrow(heart_data)
+
+duplicates_removed <- original_rows - cleaned_rows
+
+print(original_rows)
+print(cleaned_rows)
+print(duplicates_removed)
+```
+
+A total of 723 duplicate observations were removed, resulting in a cleaned dataset containing 302 unique observations and 14 variables. Removing duplicate observations before partitioning the dataset reduces the risk of identical observations appearing in both the training and testing datasets.
+
+## Conversion of the Response Variable
+
+The response variable, target, was converted from a numerical variable into a categorical factor. A value of 0 represents the absence of heart disease, while a value of 1 represents the presence of heart disease.
+
+```{r response-variable}
+heart_data$target <- factor(
+  heart_data$target,
+  levels = c(0, 1),
+  labels = c("No_Disease", "Disease")
+)
+```
+
+This conversion allows the response variable to be treated as a categorical outcome for classification using decision trees.
+
+## Missing Values
+
+```{r missing-values}
+sum(is.na(heart_data))
+```
+
+There were no missing values detected in the cleaned dataset. Therefore, no additional observations needed to be removed due to missing values.
+
+## Class Distribution
+
+```{r class-distribution}
+table(heart_data$target)
+
+round(prop.table(table(heart_data$target)) * 100, 2)
+```
+
+The cleaned dataset contained 138 observations without heart disease (45.70%) and 164 observations with heart disease (54.30%). Although the disease category contained slightly more observations, the two classes were relatively balanced.
+
+| Heart Disease Status | Frequency | Percentage |
+|:---------------------|----------:|-----------:|
+| No Disease           | 138       | 45.70%     |
+| Disease              | 164       | 54.30%     |
+| Total                | 302       | 100.00%    |
+
+# Part 2: Stratified Data Splitting
+
+## Training and Testing Datasets
+
+The cleaned dataset was divided into training and testing datasets using an approximately 80/20 stratified split. Stratified sampling was used to maintain similar proportions of the two response categories in both datasets.
+
+The training dataset will be used to develop the classification model, while the testing dataset will be used to evaluate its predictive performance on observations that were not used during model training.
+
+```{r}
+library(caret)
+
+set.seed(123)
+
+train_index <- createDataPartition(
+  heart_data$target,
+  p = 0.80,
+  list = FALSE
+)
+
+train_data <- heart_data[train_index, ]
+
+test_data <- heart_data[-train_index, ]
+```
+
+## Dataset Sizes
+
+```{r}
+nrow(train_data)
+
+nrow(test_data)
+
+round(nrow(train_data) / nrow(heart_data) * 100, 2)
+
+round(nrow(test_data) / nrow(heart_data) * 100, 2)
+```
+
+The training dataset contained 243 observations, representing 80.46% of the cleaned dataset. The testing dataset contained 59 observations, representing 19.54% of the cleaned dataset.
+
+| Dataset  | Observations | Percentage |
+|:---------|-------------:|-----------:|
+| Training | 243          | 80.46%     |
+| Testing  | 59           | 19.54%     |
+| Total    | 302          | 100.00%    |
+
+## Training Dataset Class Distribution
+
+```{r training-distribution}
+table(train_data$target)
+
+round(prop.table(table(train_data$target)) * 100, 2)
+```
+
+The training dataset contained 111 observations without heart disease (45.68%) and 132 observations with heart disease (54.32%).
+
+## Testing Dataset Class Distribution
+
+```{r testing-distribution}
+table(test_data$target)
+
+round(prop.table(table(test_data$target)) * 100, 2)
+```
+
+The testing dataset contained 27 observations without heart disease (45.76%) and 32 observations with heart disease (54.24%).
+
+## Comparison of Class Proportions
+
+| Heart Disease Status | Cleaned Data | Training Data | Testing Data |
+|:---------------------|-------------:|--------------:|-------------:|
+| No Disease           | 45.70%       | 45.68%        | 45.76%       |
+| Disease              | 54.30%       | 54.32%        | 54.24%       |
+
+The proportions of observations with and without heart disease remained approximately the same across the cleaned, training, and testing datasets. This demonstrates that the stratified sampling method successfully preserved the class distribution of the cleaned dataset.
