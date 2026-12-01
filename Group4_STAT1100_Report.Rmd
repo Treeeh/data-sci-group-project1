@@ -148,3 +148,29 @@ The testing dataset contained 27 observations without heart disease (45.76%) and
 | Disease              | 54.30%       | 54.32%        | 54.24%       |
 
 The proportions of observations with and without heart disease remained approximately the same across the cleaned, training, and testing datasets. This demonstrates that the stratified sampling method successfully preserved the class distribution of the cleaned dataset.
+
+# Part 3: 10-Fold Cross-Validation for Hyperparameter Tuning
+
+To select the complexity parameter(cp), 10-fold cross-validation was applied to the training data using the "train()" function from the caret package. The data were randomly split into 10 folds. The model was trained on 9 folds and validated on the remaing fold, and this was repeated until every fold had been used for validation once. 10 different cp values were tested automatically.
+
+```{r cv-tuning}
+library(rpart)
+library(caret)
+
+train_data<-read.csv("data/train_data.csv")
+train_data$target<-factor(train_data$target, levels = c("No_Disease", "Disease"))
+
+set.seed(123)
+
+ctrl<-trainControl(method="cv", number=10)
+cv_model<-train(target ~., data=train_data, method="rpart", trControl=ctrl, tuneLength=10)
+
+print(cv_model)
+cv_model$bestTune
+```
+
+```{r cv-plot}
+plot(cv_model$results$cp, cv_model$results$Accuracy, type="b", xlab="cp", ylab="Accuracy(10-fold CV)", main="Accuracy vs. CP")
+```
+
+The validation accuracy peaks at cp=0.057(Accuracy=0.848). A cp of 0, which allowed the tree grow fully, gave a lower accuracy because the tree overfits the training data. Larger cp values gave a lower accuracy because the tree became too simple. Therefore, cp=0.057 is used for the final model.
