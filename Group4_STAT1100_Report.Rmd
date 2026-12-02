@@ -183,3 +183,19 @@ rpart.plot(cv_model$finalModel,
             fallen.leaves=TRUE,
             main="Decision Tree for Disease Prediction")
             
+# Part 4 Final Testing & Performance Evaluation via table()            
+library(lattice)
+library(rpart)
+install.packages("rpart.plot")
+library(rpart.plot)
+predictions<-predict(cv_model,newdata = test_data)
+confusion_table<-table(Actual=test_data$target,Predicted=predictions)
+print(confusion_table)
+correct_counts<-sum(diag(confusion_table))
+total_counts<-sum(confusion_table)
+test_accuracy<-correct_counts/total_counts
+cat("Final Test Accuracy Rate:",round(test_accuracy*100,2),"%\n")
+sensitivity<-confusion_table["Disease","Disease"]/sum(confusion_table["Disease",])
+specificity<-confusion_table["No_Disease","No_Disease"]/sum(confusion_table["No_Disease",])
+cat("Sensitivity:",round(sensitivity*100,2),"%\n")
+cat("Specificity:",round(specificity*100,2),"%\n")
