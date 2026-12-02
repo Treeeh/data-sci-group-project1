@@ -3,7 +3,7 @@ title: "Heart Disease Prediction Using Decision Trees"
 subtitle: "STAT 1100 - Group 4"
 author:
 - "Aryaii, Parmis"
-- "Francis, Alexsa" 
+- "Francis, Alexsa"- "Treeeh"
 - "Kijima, Kaera"
 - "Milenkovic, Stefana"
 date: "2026-11-30"
@@ -155,6 +155,7 @@ To select the complexity parameter(cp), 10-fold cross-validation was applied to 
 
 ```{r cv-tuning}
 library(rpart)
+library(rpart.plot)
 library(caret)
 
 train_data<-read.csv("data/train_data.csv")
@@ -174,3 +175,11 @@ plot(cv_model$results$cp, cv_model$results$Accuracy, type="b", xlab="cp", ylab="
 ```
 
 The validation accuracy peaks at cp=0.057(Accuracy=0.848). A cp of 0, which allowed the tree grow fully, gave a lower accuracy because the tree overfits the training data. Larger cp values gave a lower accuracy because the tree became too simple. Therefore, cp=0.057 is used for the final model.
+
+ # Plot the decision tree
+rpart.plot(cv_model$finalModel,
+            type=2,
+            extra=104,
+            fallen.leaves=TRUE,
+            main="Decision Tree for Disease Prediction")
+            
