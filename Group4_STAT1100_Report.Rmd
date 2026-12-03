@@ -4,8 +4,9 @@ subtitle: "STAT 1100 - Group 4"
 Name - Student ID - GitHub Username:
 - "Aryaii, Parmis" - "100446043" - "porcelinedecay"
 - "Francis, Alexsa" - "100461357" - "Treeeh"
-- "Kijima, Kaera" - "" - "Kaera Kijima"
+- "Kijima, Kaera" - "100435432" - "Kaera Kijima"
 - "Milenkovic, Stefana" - "" - "8bjh"
+githup_repo: https://github.com/Treeeh/data-sci-group-project1.git
 date: "2026-11-30"
 output: word_document
 ---
@@ -188,9 +189,14 @@ library(lattice)
 library(rpart)
 install.packages("rpart.plot")
 library(rpart.plot)
+
+#Make Predictions from test data and use to make confusion matrix table
+
 predictions<-predict(cv_model,newdata = test_data)
 confusion_table<-table(Actual=test_data$target,Predicted=predictions)
 print(confusion_table)
+
+#Calculates accuracy
 correct_counts<-sum(diag(confusion_table))
 total_counts<-sum(confusion_table)
 test_accuracy<-correct_counts/total_counts
