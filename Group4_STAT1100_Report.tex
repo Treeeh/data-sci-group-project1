@@ -1,0 +1,548 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Heart Disease Prediction Using Decision Trees},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Heart Disease Prediction Using Decision Trees}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{STAT 1100 - Group 4}
+\author{}
+\date{\vspace{-2.5em}2026-11-30}
+
+\begin{document}
+\maketitle
+
+\section{Part 1: Data Cleaning and
+Summary}\label{part-1-data-cleaning-and-summary}
+
+\subsection{Data Preparation}\label{data-preparation}
+
+The original heart disease dataset contained 1,025 observations and 14
+variables. Before conducting the analysis, the dataset was examined for
+duplicate observations and missing values to ensure that the data used
+for model development were appropriate.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_original }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"data/heart\_original.csv"}\NormalTok{)}
+
+\NormalTok{original\_rows }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(heart\_original)}
+
+\NormalTok{heart\_data }\OtherTok{\textless{}{-}} \FunctionTok{unique}\NormalTok{(heart\_original)}
+
+\NormalTok{cleaned\_rows }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(heart\_data)}
+
+\NormalTok{duplicates\_removed }\OtherTok{\textless{}{-}}\NormalTok{ original\_rows }\SpecialCharTok{{-}}\NormalTok{ cleaned\_rows}
+
+\FunctionTok{print}\NormalTok{(original\_rows)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1025
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(cleaned\_rows)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 302
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(duplicates\_removed)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 723
+\end{verbatim}
+
+A total of 723 duplicate observations were removed, resulting in a
+cleaned dataset containing 302 unique observations and 14 variables.
+Removing duplicate observations before partitioning the dataset reduces
+the risk of identical observations appearing in both the training and
+testing datasets.
+
+\subsection{Conversion of the Response
+Variable}\label{conversion-of-the-response-variable}
+
+The response variable, target, was converted from a numerical variable
+into a categorical factor. A value of 0 represents the absence of heart
+disease, while a value of 1 represents the presence of heart disease.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_data}\SpecialCharTok{$}\NormalTok{target }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(}
+\NormalTok{  heart\_data}\SpecialCharTok{$}\NormalTok{target,}
+  \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No\_Disease"}\NormalTok{, }\StringTok{"Disease"}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This conversion allows the response variable to be treated as a
+categorical outcome for classification using decision trees.
+
+\subsection{Missing Values}\label{missing-values}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(heart\_data))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0
+\end{verbatim}
+
+There were no missing values detected in the cleaned dataset. Therefore,
+no additional observations needed to be removed due to missing values.
+
+\subsection{Class Distribution}\label{class-distribution}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(heart\_data}\SpecialCharTok{$}\NormalTok{target)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##        138        164
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(heart\_data}\SpecialCharTok{$}\NormalTok{target)) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##       45.7       54.3
+\end{verbatim}
+
+The cleaned dataset contained 138 observations without heart disease
+(45.70\%) and 164 observations with heart disease (54.30\%). Although
+the disease category contained slightly more observations, the two
+classes were relatively balanced.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Heart Disease Status & Frequency & Percentage \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No Disease & 138 & 45.70\% \\
+Disease & 164 & 54.30\% \\
+Total & 302 & 100.00\% \\
+\end{longtable}
+}
+
+\section{Part 2: Stratified Data
+Splitting}\label{part-2-stratified-data-splitting}
+
+\subsection{Training and Testing
+Datasets}\label{training-and-testing-datasets}
+
+The cleaned dataset was divided into training and testing datasets using
+an approximately 80/20 stratified split. Stratified sampling was used to
+maintain similar proportions of the two response categories in both
+datasets.
+
+The training dataset will be used to develop the classification model,
+while the testing dataset will be used to evaluate its predictive
+performance on observations that were not used during model training.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(caret)}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{train\_index }\OtherTok{\textless{}{-}} \FunctionTok{createDataPartition}\NormalTok{(}
+\NormalTok{  heart\_data}\SpecialCharTok{$}\NormalTok{target,}
+  \AttributeTok{p =} \FloatTok{0.80}\NormalTok{,}
+  \AttributeTok{list =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\NormalTok{train\_data }\OtherTok{\textless{}{-}}\NormalTok{ heart\_data[train\_index, ]}
+
+\NormalTok{test\_data }\OtherTok{\textless{}{-}}\NormalTok{ heart\_data[}\SpecialCharTok{{-}}\NormalTok{train\_index, ]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Dataset Sizes}\label{dataset-sizes}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{nrow}\NormalTok{(train\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 243
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{nrow}\NormalTok{(test\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 59
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(train\_data) }\SpecialCharTok{/} \FunctionTok{nrow}\NormalTok{(heart\_data) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 80.46
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(test\_data) }\SpecialCharTok{/} \FunctionTok{nrow}\NormalTok{(heart\_data) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 19.54
+\end{verbatim}
+
+The training dataset contained 243 observations, representing 80.46\% of
+the cleaned dataset. The testing dataset contained 59 observations,
+representing 19.54\% of the cleaned dataset.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Dataset & Observations & Percentage \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Training & 243 & 80.46\% \\
+Testing & 59 & 19.54\% \\
+Total & 302 & 100.00\% \\
+\end{longtable}
+}
+
+\subsection{Training Dataset Class
+Distribution}\label{training-dataset-class-distribution}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(train\_data}\SpecialCharTok{$}\NormalTok{target)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##        111        132
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(train\_data}\SpecialCharTok{$}\NormalTok{target)) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##      45.68      54.32
+\end{verbatim}
+
+The training dataset contained 111 observations without heart disease
+(45.68\%) and 132 observations with heart disease (54.32\%).
+
+\subsection{Testing Dataset Class
+Distribution}\label{testing-dataset-class-distribution}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(test\_data}\SpecialCharTok{$}\NormalTok{target)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##         27         32
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(test\_data}\SpecialCharTok{$}\NormalTok{target)) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## No_Disease    Disease 
+##      45.76      54.24
+\end{verbatim}
+
+The testing dataset contained 27 observations without heart disease
+(45.76\%) and 32 observations with heart disease (54.24\%).
+
+\subsection{Comparison of Class
+Proportions}\label{comparison-of-class-proportions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Heart Disease Status & Cleaned Data & Training Data & Testing Data \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No Disease & 45.70\% & 45.68\% & 45.76\% \\
+Disease & 54.30\% & 54.32\% & 54.24\% \\
+\end{longtable}
+}
+
+The proportions of observations with and without heart disease remained
+approximately the same across the cleaned, training, and testing
+datasets. This demonstrates that the stratified sampling method
+successfully preserved the class distribution of the cleaned dataset.
+
+\section{Part 3: 10-Fold Cross-Validation for Hyperparameter
+Tuning}\label{part-3-10-fold-cross-validation-for-hyperparameter-tuning}
+
+To select the complexity parameter(cp), 10-fold cross-validation was
+applied to the training data using the ``train()'' function from the
+caret package. The data were randomly split into 10 folds. The model was
+trained on 9 folds and validated on the remaing fold, and this was
+repeated until every fold had been used for validation once. 10
+different cp values were tested automatically.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rpart)}
+\FunctionTok{library}\NormalTok{(rpart.plot)}
+\FunctionTok{library}\NormalTok{(caret)}
+
+\NormalTok{train\_data}\OtherTok{\textless{}{-}}\FunctionTok{read.csv}\NormalTok{(}\StringTok{"data/train\_data.csv"}\NormalTok{)}
+\NormalTok{train\_data}\SpecialCharTok{$}\NormalTok{target}\OtherTok{\textless{}{-}}\FunctionTok{factor}\NormalTok{(train\_data}\SpecialCharTok{$}\NormalTok{target, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No\_Disease"}\NormalTok{, }\StringTok{"Disease"}\NormalTok{))}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{ctrl}\OtherTok{\textless{}{-}}\FunctionTok{trainControl}\NormalTok{(}\AttributeTok{method=}\StringTok{"cv"}\NormalTok{, }\AttributeTok{number=}\DecValTok{10}\NormalTok{)}
+\NormalTok{cv\_model}\OtherTok{\textless{}{-}}\FunctionTok{train}\NormalTok{(target }\SpecialCharTok{\textasciitilde{}}\NormalTok{., }\AttributeTok{data=}\NormalTok{train\_data, }\AttributeTok{method=}\StringTok{"rpart"}\NormalTok{, }\AttributeTok{trControl=}\NormalTok{ctrl, }\AttributeTok{tuneLength=}\DecValTok{10}\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(cv\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## CART 
+## 
+## 243 samples
+##  13 predictor
+##   2 classes: 'No_Disease', 'Disease' 
+## 
+## No pre-processing
+## Resampling: Cross-Validated (10 fold) 
+## Summary of sample sizes: 218, 219, 218, 219, 219, 219, ... 
+## Resampling results across tuning parameters:
+## 
+##   cp          Accuracy   Kappa    
+##   0.00000000  0.8068333  0.6090068
+##   0.05705706  0.8483333  0.6874870
+##   0.11411411  0.7780000  0.5533810
+##   0.17117117  0.7780000  0.5533810
+##   0.22822823  0.7780000  0.5533810
+##   0.28528529  0.7780000  0.5533810
+##   0.34234234  0.7780000  0.5533810
+##   0.39939940  0.7780000  0.5533810
+##   0.45645646  0.7780000  0.5533810
+##   0.51351351  0.6541667  0.2772682
+## 
+## Accuracy was used to select the optimal model using the largest value.
+## The final value used for the model was cp = 0.05705706.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cv\_model}\SpecialCharTok{$}\NormalTok{bestTune}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##           cp
+## 2 0.05705706
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(cv\_model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{cp, cv\_model}\SpecialCharTok{$}\NormalTok{results}\SpecialCharTok{$}\NormalTok{Accuracy, }\AttributeTok{type=}\StringTok{"b"}\NormalTok{, }\AttributeTok{xlab=}\StringTok{"cp"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Accuracy(10{-}fold CV)"}\NormalTok{, }\AttributeTok{main=}\StringTok{"Accuracy vs. CP"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Group4_STAT1100_Report_files/figure-latex/cv-plot-1.pdf}}
+
+The validation accuracy peaks at cp=0.057(Accuracy=0.848). A cp of 0,
+which allowed the tree grow fully, gave a lower accuracy because the
+tree overfits the training data. Larger cp values gave a lower accuracy
+because the tree became too simple. Therefore, cp=0.057 is used for the
+final model.
+
+\# Plot the decision tree rpart.plot(cv\_model\$finalModel, type=2,
+extra=104, fallen.leaves=TRUE, main=``Decision Tree for Disease
+Prediction'')
+
+\section{Part 4 Final Testing \& Performance Evaluation via
+table()}\label{part-4-final-testing-performance-evaluation-via-table}
+
+library(lattice) library(rpart) install.packages(``rpart.plot'')
+library(rpart.plot)
+
+\#Make Predictions from test data and use to make confusion matrix table
+
+predictions\textless-predict(cv\_model,newdata = test\_data)
+confusion\_table\textless-table(Actual=test\_data\$target,Predicted=predictions)
+print(confusion\_table)
+
+\#Calculates accuracy
+correct\_counts\textless-sum(diag(confusion\_table))
+total\_counts\textless-sum(confusion\_table)
+test\_accuracy\textless-correct\_counts/total\_counts cat(``Final Test
+Accuracy Rate:'',round(test\_accuracy\emph{100,2),``\%\n'')
+sensitivity\textless-confusion\_table{[}``Disease'',``Disease''{]}/sum(confusion\_table{[}``Disease'',{]})
+specificity\textless-confusion\_table{[}``No\_Disease'',``No\_Disease''{]}/sum(confusion\_table{[}``No\_Disease'',{]})
+cat(``Sensitivity:'',round(sensitivity}100,2),``\%\n'')
+cat(``Specificity:'',round(specificity*100,2),``\%\n'')
+
+\end{document}

@@ -1,14 +1,16 @@
 ---
 title: "Heart Disease Prediction Using Decision Trees"
 subtitle: "STAT 1100 - Group 4"
-Name - Student ID - GitHub Username:
-- "Aryaii, Parmis" - "100446043" - "porcelinedecay"
-- "Francis, Alexsa" - "100461357" - "Treeeh"
-- "Kijima, Kaera" - "100435432" - "Kaera Kijima"
-- "Milenkovic, Stefana" - "" - "8bjh"
-githup_repo: https://github.com/Treeeh/data-sci-group-project1.git
 date: "2026-11-30"
-output: word_document
+output:
+  pdf_document: default
+  word_document: default
+Name_Student_ID_GitHub_username:
+- "Aryaii, Parmis - 100446043 - porcelinedecay"
+- "Francis, Alexsa - 100461357 - Treeeh"
+- "Kijima, Kaera - 100435432 - Kaera Kijima"
+- "Milenkovic, Stefana - 100462940 - 8bjh"
+githup_repo: "https://github.com/Treeeh/data-sci-group-project1.git"
 ---
 
 ```{r setup, include=FALSE}
